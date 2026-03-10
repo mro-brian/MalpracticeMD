@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="MarkdownDark" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+
+  <Color name="Heading1" foreground="#58A6FF" fontWeight="bold" />
+  <Color name="Heading2" foreground="#79C0FF" fontWeight="bold" />
+  <Color name="Heading3" foreground="#A5D6FF" fontWeight="bold" />
+  <Color name="Heading4" foreground="#79C0FF" fontWeight="bold" />
+  <Color name="Heading5" foreground="#58A6FF" fontWeight="bold" />
+  <Color name="Heading6" foreground="#388BFD" fontWeight="bold" />
+  <Color name="Bold" fontWeight="bold" foreground="#E6EDF3" />
+  <Color name="Italic" fontStyle="italic" foreground="#B0BAC5" />
+  <Color name="BoldItalic" fontWeight="bold" fontStyle="italic" foreground="#E6EDF3" />
+  <Color name="Strikethrough" foreground="#8B949E" />
+  <Color name="InlineCode" foreground="#FF7B72" background="#343942" />
+  <Color name="CodeBlock" foreground="#FF7B72" background="#282C34" />
+  <Color name="BlockQuote" foreground="#8B949E" fontStyle="italic" />
+  <Color name="Link" foreground="#58A6FF" />
+  <Color name="Image" foreground="#D2A8FF" />
+  <Color name="HtmlTag" foreground="#7EE787" />
+  <Color name="HorizontalRule" foreground="#484F58" fontWeight="bold" />
+  <Color name="ListMarker" foreground="#FF7B72" fontWeight="bold" />
+  <Color name="TaskList" foreground="#D2A8FF" fontWeight="bold" />
+  <Color name="Table" foreground="#58A6FF" />
+  <Color name="Footnote" foreground="#D2A8FF" />
+
+  <RuleSet ignoreCase="false">
+
+    <!-- Fenced code blocks (``` or ~~~) -->
+    <Span color="CodeBlock" multiline="true">
+      <Begin>^```</Begin>
+      <End>^```</End>
+    </Span>
+    <Span color="CodeBlock" multiline="true">
+      <Begin>^~~~</Begin>
+      <End>^~~~</End>
+    </Span>
+
+    <!-- Headings -->
+    <Span color="Heading6" begin="^######\s" />
+    <Span color="Heading5" begin="^#####\s" />
+    <Span color="Heading4" begin="^####\s" />
+    <Span color="Heading3" begin="^###\s" />
+    <Span color="Heading2" begin="^##\s" />
+    <Span color="Heading1" begin="^#\s" />
+
+    <!-- Block quotes -->
+    <Span color="BlockQuote" begin="^&gt;\s?" />
+    <Span color="BlockQuote" begin="^>\s?" />
+
+    <!-- Horizontal rules -->
+    <Rule color="HorizontalRule">^(\*\*\*+|---+|___+)\s*$</Rule>
+
+    <!-- Task lists -->
+    <Rule color="TaskList">^\s*[-*+]\s+\[[ xX]\]</Rule>
+
+    <!-- Unordered list markers -->
+    <Rule color="ListMarker">^\s*[-*+]\s</Rule>
+
+    <!-- Ordered list markers -->
+    <Rule color="ListMarker">^\s*\d+\.\s</Rule>
+
+    <!-- Table rows -->
+    <Rule color="Table">^\|.+\|</Rule>
+
+    <!-- Footnotes -->
+    <Rule color="Footnote">\[\^\w+\]</Rule>
+
+    <!-- Images -->
+    <Rule color="Image">!\[[^\]]*\]\([^\)]+\)</Rule>
+
+    <!-- Links -->
+    <Rule color="Link">\[[^\]]+\]\([^\)]*\)</Rule>
+    <Rule color="Link">\[[^\]]+\]\[[^\]]*\]</Rule>
+    <Rule color="Link">&lt;https?://[^&gt;]+&gt;</Rule>
+
+    <!-- Bold italic -->
+    <Rule color="BoldItalic">\*\*\*[^\*]+\*\*\*</Rule>
+    <Rule color="BoldItalic">___[^_]+___</Rule>
+
+    <!-- Bold -->
+    <Rule color="Bold">\*\*[^\*]+\*\*</Rule>
+    <Rule color="Bold">__[^_]+__</Rule>
+
+    <!-- Italic -->
+    <Rule color="Italic">\*[^\*\s][^\*]*\*</Rule>
+    <Rule color="Italic">\b_[^_\s][^_]*_\b</Rule>
+
+    <!-- Strikethrough -->
+    <Rule color="Strikethrough">~~[^~]+~~</Rule>
+
+    <!-- Inline code -->
+    <Rule color="InlineCode">`[^`]+`</Rule>
+
+    <!-- HTML tags -->
+    <Rule color="HtmlTag">&lt;/?[a-zA-Z][^&gt;]*&gt;</Rule>
+
+  </RuleSet>
+</SyntaxDefinition>
